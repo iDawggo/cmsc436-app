@@ -1,10 +1,10 @@
 package com.example.campuseats
 
-import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.database.FirebaseDatabase
+import java.util.UUID
 
 class PostRepository {
-    private val db = FirebaseFirestore.getInstance()
-    private val collection = db.collection("campus_eats_posts")
+    private val databaseRef = FirebaseDatabase.getInstance().reference.child("campus_eats_posts")
 
     fun savePost(
         name: String,
@@ -16,7 +16,9 @@ class PostRepository {
         onSuccess: () -> Unit,
         onFailure: (Exception) -> Unit
     ) {
-        val postMap = hashMapOf(
+        val postId = databaseRef.push().key ?: UUID.randomUUID().toString()
+        val postMap = mapOf(
+            "id" to postId,
             "name" to name,
             "latitude" to latitude,
             "longitude" to longitude,
@@ -25,7 +27,7 @@ class PostRepository {
             "dateInMillis" to dateInMillis
         )
 
-        collection.add(postMap)
+        databaseRef.child(postId).setValue(postMap)
             .addOnSuccessListener { onSuccess() }
             .addOnFailureListener { e -> onFailure(e) }
     }

@@ -78,14 +78,14 @@ class PostActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMapCli
                 dateInMillis = postTimestamp,
                 onSuccess = {
                     btnSavePost.isEnabled = true
-                    Toast.makeText(this, "Spot posted to Firebase successfully!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Spot posted successfully!", Toast.LENGTH_SHORT).show()
                     etPlaceName.text.clear()
                     etPersonalNotes.text.clear()
                     ratingBar.rating = 5.0f
                 },
                 onFailure = { e ->
                     btnSavePost.isEnabled = true
-                    Toast.makeText(this, "Failed to post to Firebase: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Failed to post: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             )
         }
