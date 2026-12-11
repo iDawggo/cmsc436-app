@@ -1,8 +1,7 @@
 # cmsc436-app
-Food Rating App for CMSC436
+Food Rating App for CMSC436 (Campus Eats)
 
-This app will allow people to rate food spots around campus and give it a little description. We would be able to mark a location, give a description and rating, upload a picture, 
-and have the post persist on a different page where you can view the archive of all your ratings.
+A food rating app for the UMD campus. Users sign in, rate food spots with a star rating, the date they ate there, a location pin on a map, and private notes. Their ratings are saved to Firebase and shown on the main page, where the posts persist and you can view the archive of all your ratings.
 
 All 3 of us contributed equally, so 33% each for 3 people. We each did one screen / activity. Here is what each of us did. 
 
@@ -11,18 +10,21 @@ Screen 1 - Login / Sign in - Hao
 2) Set up Database 
 - username, user_id, password
 - user_id, loc_name, lat, long, rating, notes, date
+-> Email/password sign in & account creation with Firebase Authentication
+-> Set up Firebase Project and database
 
 Screen 2 - Main page - Carlo
-1) Settings tab = set style - local persistent data
- - Light vs dark mode
- - Sound off / on
- - Ads
-2) Listen to database - new post row?, or on return, re-queries posts
+- List of user's rated spots, read live from Firebase using database listener
+- Settings prompt with two saved preferences for local persistent data
+-> 1) light/dark mode setting
+-> 2) sound effect setting when a new post is created
+- Implemented test banner ad
+- MVC: read/write for accounts/posts/settings go through the Model.kt class
    
 Screen 3 - Posting Page - Ryan 
-1) Google Maps, pins for spots
-2) Personal notes (only this user can view them)
-3) New GUI Component: RatingBar (5 stars) - Automatically rank the place in the list
-4) New GUI Component: Calendar View
+- Google Maps, pins for spots
+- Personal notes (only this user can view them)
+- New GUI Component: RatingBar (5 stars) - Automatically rank the place in the list
+- New GUI Component: Calendar View
 
 https://github.com/iDawggo/cmsc436-app
