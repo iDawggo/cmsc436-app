@@ -1,11 +1,8 @@
 package com.example.campuseats
 
 import android.content.Intent
-import android.media.AudioManager
-import android.media.ToneGenerator
+import android.media.MediaPlayer
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -118,9 +115,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun playNewPostSound() {
-        val tone = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 75)
-        tone.startTone(ToneGenerator.TONE_PROP_ACK, 150)
-        Handler(Looper.getMainLooper()).postDelayed({tone.release()}, 300)
+        val player = MediaPlayer.create(this, R.raw.vineboom) ?: return
+        player.setOnCompletionListener { it.release() }
+        player.start()
     }
 
     private fun showSettings() {

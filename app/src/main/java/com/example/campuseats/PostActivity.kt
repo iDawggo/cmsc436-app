@@ -16,9 +16,6 @@ import com.google.android.gms.maps.model.MarkerOptions
 import java.util.Calendar
 
 class PostActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMapClickListener {
-
-    private lateinit var repository: PostRepository
-
     private lateinit var etPlaceName: EditText
     private lateinit var ratingBar: RatingBar
     private lateinit var etPersonalNotes: EditText
@@ -33,8 +30,6 @@ class PostActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMapCli
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_post)
-
-        repository = PostRepository()
 
         etPlaceName = findViewById(R.id.etPlaceName)
         ratingBar = findViewById(R.id.ratingBar)
@@ -69,16 +64,17 @@ class PostActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnMapCli
             val postTimestamp = System.currentTimeMillis()
 
             btnSavePost.isEnabled = false
-            repository.savePost(
+            Model.savePost(
                 name = name,
                 latitude = selectedLatitude,
                 longitude = selectedLongitude,
                 rating = rating,
                 personalNotes = notes,
-                dateInMillis = postTimestamp,
+                dateInMillis = selectedDateInMillis,
                 onSuccess = {
                     btnSavePost.isEnabled = true
                     Toast.makeText(this, "Spot posted successfully!", Toast.LENGTH_SHORT).show()
+                    finish()
                     etPlaceName.text.clear()
                     etPersonalNotes.text.clear()
                     ratingBar.rating = 5.0f

@@ -16,7 +16,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="CampusEats - Posting Page (Screen 3)"
+            android:text="Rate a Spot"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
@@ -37,7 +37,9 @@
             android:layout_height="wrap_content"
             android:text="Rating (5 Stars):"
             android:textStyle="bold"
-            android:layout_marginBottom="4dp" />
+            android:layout_marginBottom="4dp"
+            android:progressTint="@color/umd_red" />
+
 
         <RatingBar
             android:id="@+id/ratingBar"
@@ -56,7 +58,6 @@
             android:gravity="top|start"
             android:hint="Personal Notes (Only you can view these notes)"
             android:inputType="textMultiLine"
-            android:background="@android:drawable/editbox_background_normal"
             android:padding="8dp"
             android:layout_marginBottom="16dp" />
 
@@ -95,7 +96,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Post"
-            android:backgroundTint="@color/design_default_color_primary"
+            android:backgroundTint="@color/umd_red"
             android:textColor="@android:color/white"
             android:minHeight="48dp" />
 

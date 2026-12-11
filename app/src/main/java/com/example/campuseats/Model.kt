@@ -101,6 +101,25 @@ class Model {
             postListener = null
         }
 
+        fun savePost(name: String, latitude: Double, longitude: Double, rating: Float,
+                    personalNotes: String, dateInMillis: Long, onSuccess: () -> Unit, onFailure: (Exception) -> Unit) {
+            val postId = postsReference.push().key ?: return
+            val post = mapOf(
+                "id" to postId,
+                "name" to name,
+                "latitude" to latitude,
+                "longitude" to longitude,
+                "rating" to rating.toDouble(),
+                "personalNotes" to personalNotes,
+                "dateInMillis" to dateInMillis,
+                "userId" to getUserID(),
+                "username" to getUserEmail()
+            )
+            postsReference.child(postId).setValue(post)
+                .addOnSuccessListener { onSuccess() }
+                .addOnFailureListener { e -> onFailure(e) }
+        }
+
         private fun toPost(snapshot: DataSnapshot): PlacePost? {
             val name = snapshot.child("name").getValue(String::class.java) ?: return null
             return PlacePost(
