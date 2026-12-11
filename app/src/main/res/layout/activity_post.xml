@@ -37,8 +37,7 @@
             android:layout_height="wrap_content"
             android:text="Rating (5 Stars):"
             android:textStyle="bold"
-            android:layout_marginBottom="4dp"
-            android:progressTint="@color/umd_red" />
+            android:layout_marginBottom="4dp" />
 
 
         <RatingBar
@@ -48,7 +47,8 @@
             android:numStars="5"
             android:stepSize="1.0"
             android:rating="5.0"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp"
+            android:progressTint="@color/umd_red" />
 
         <!-- Personal Notes (Private) -->
         <EditText
